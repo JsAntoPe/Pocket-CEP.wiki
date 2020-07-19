@@ -5,7 +5,4 @@ Pocket-CEP is a microservice which embeds Siddhi CEP Engine, on a lightweight ve
 * Pocket-CEP does not need to implement specifically the in-memory operator in case an output complex event in a pattern serves as an input event in another pattern. This is done implicitly by Pocket-CEP.
 * Pocket-CEP works only with the Http protocol. Does not implement email or file operations.
 
-In this section, I will start by explaining the key components of the project, as well as giving some examples of how to create and insert these elements in the running container.
-* Streams
-* Patterns
-* Subscriptions
+The wiki will mainly present a basic guide on how to use Pocket-CEP, and the reasons on why you should or not should use it.

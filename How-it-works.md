@@ -81,10 +81,29 @@ A subscription example would be:
 
 This petition should be sent by adding the stream to which is subscribing to in the URL. The URL in this case would be: _http://localhost:9999/api/v1/streams/StockEvent/events_
 
+Pocket-CEP can even send the event introduced for the user. The user just needs to create the subscriptions needed for this case. Any kind of event, being this simple or complex, can be sent to an endpoint.
+
 ## Events Handling
 
-Pocket-CEP focuses
+Pocket-CEP focuses on simplicity. It handles by itself all the communication among the patterns connected. We consider in this system that two patterns, A and B are connected, if the output stream of one of them, let's say A, appears as an input stream in another pattern, let's say B.
 
-When an event, let's say a StockEvent type of event, is sent to Pocket-CEP, this will redirect the event to any pattern running that has defined the StockEvent stream as an input stream.
+An example:
 
-The result is produced as a complex event, that is sent as if a normal event 
+```
+{
+    "patternName": "Pattern A",
+    "inputStreamNames": ["SomeInputStream"],
+    "outputStreamName": "StreamConnected",
+    "patternCode": "some pattern code"
+}
+```
+```
+{
+    "patternName": "Pattern B",
+    "inputStreamNames": ["StreamConnected"],
+    "outputStreamName": "SomeOutputStream",
+    "patternCode": "some pattern code"
+}
+```
+
+In Siddhi, this can be handled in two ways: by using _InMemory_ operator, or by having the two patterns in the same application. The user does not have to worry about this communication with Pocket-CEP. The events will reach each of the patterns in which they participate, and if the stream has any subscriptions, the events will the sent to the endpoints as well.

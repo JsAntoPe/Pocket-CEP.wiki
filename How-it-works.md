@@ -36,9 +36,18 @@ An example of the definition of a stream, for the StockEvent event type, would b
 }
 ```
 
+This stream has the unique id StockEvent, therefore there can not be another stream with the same id. The JSONSchema establish that the coming event should have three attributes: symbol, price, volume. In case the event lacks one of these attributes, or have one that does not match this three, it will raise an error. An example of a valid event is this:
+```
+{
+	"price": 100.0,
+	"volume": 100.0,
+	"symbol": "IBM"
+}
+``` 
+
 To see more examples of how streams are written, go to the _Examples_ page in the wiki.
 
-Streams also handle the event receiving and distribution to any of the patterns in which they are involved. We will discuss this later on,  in the events section below.
+Streams also handle the event receiving and distribution to any of the patterns in which they are involved. We will discuss this later on, in the events section below.
 
 ## Patterns
 A pattern is the one in charge of performing complex event processing. In other words, finding if the events sent to them match the logical conditions that the pattern code has established, and in case this is true, create a new complex event, that will be sent as a normal event to the output stream defined in this pattern.
@@ -60,6 +69,13 @@ A pattern code example:
     "patternCode": "from StockEvent#window.time(5 sec) select sum(volume) as volume, symbol, sum(price) as price group by symbol"
 }
 ```
+This pattern has the id StockAggregationPattern, therefore, no pattern can have this same id. The inputStreamNames and outputStreamName are the id of the streams defined in the system. As you probably have seen if you have worked with Siddhi, in the pattern code there is no stream defined, something necessary to use a query or pattern. The inclusion of the remaining code is done by Pocket-CEP, by taking the information of the streams included in the pattern JSON, and including the corresponding "define stream" and "insert into" instructions in the code included. By this, the user only has to include the remaining statements in the code attribute.
+
+The resulting code here would be:
+
+```
+
+```
 
 To see more examples of how patterns are written, go to the _Examples_ page in the wiki.
 
@@ -79,7 +95,7 @@ A subscription example would be:
 }
 ```
 
-This petition should be sent by adding the stream to which is subscribing to in the URL. The URL in this case would be: _http://localhost:9999/api/v1/streams/StockEvent/events_
+This petition should be sent by adding the stream to which is subscribing to in the URL. The URL in this case would be: _http://localhost:9999/api/v1/streams/StockEvent/events_. Once the subscription has taken place, every time an event is sent to this stream, the system will send the event to all the endpoints established in the subscriptions.
 
 Pocket-CEP can even send the event introduced for the user. The user just needs to create the subscriptions needed for this case. Any kind of event, being this simple or complex, can be sent to an endpoint.
 
